@@ -3,21 +3,16 @@
 # Analyst: Nnaemeka
 
 #Imported libraries
-from pathlib import Path
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
-import matplotlib
-matplotlib.use("Agg")
 from pathlib import Path
 
+# Load the data
 folder = Path(__file__).parent
 df = pd.read_excel(folder / "swiggy_data.xlsx")
-
-# Import and Load The Data
-df = pd.read_excel("C:/Users/EMEKA/Downloads/python swiggy/swiggy_data.xlsx")
 
 print("Libraries imported and data loaded:", df.shape)
 
