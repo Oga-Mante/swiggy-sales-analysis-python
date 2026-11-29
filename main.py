@@ -2,7 +2,7 @@
 # Swiggy Sales Data Analysis
 # Analyst: Nnaemeka
 
-#Imported libraries
+# Imported libraries
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -17,7 +17,7 @@ df = pd.read_excel(folder / "swiggy_data.xlsx")
 print("Libraries imported and data loaded:", df.shape)
 
 
-#Data information
+# Data information
 df.head()
 print('No of rows and columns:', df.shape)
 print(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
@@ -31,33 +31,33 @@ print(df.dtypes)
 df.describe
 print(df.describe)
 
-#KPIs 
-#Total sales
+# KPIs
+# Total sales
 df['Price (INR)'].sum()
 print(df['Price (INR)'].sum())
-print(f"Total value: {df['Price (INR)'].sum():.2f}") ###2 decimal places
+print(f"Total value: {df['Price (INR)'].sum():.2f}")  # 2 decimal places
 
-#Average rating
+# Average rating
 df['Rating'].mean()
 print(df['Rating'].mean())
-print(f"Average rating: {df['Rating'].mean():.2f}") ###2 decimal places
+print(f"Average rating: {df['Rating'].mean():.2f}")  # 2 decimal places
 
-#Avarega order value
+# Avarega order value
 df['Price (INR)'].mean()
 print(df['Price (INR)'].mean())
 print(f"Average order value: {df['Price (INR)'].mean():.2f}")
 
-##Ratings count
+# Ratings count
 Ratings_count = df['Rating Count'].sum()
 print("Total ratings:", df['Rating Count'].sum())
 
-##Total Orders 
-Total_orders=len(df)
+# Total Orders
+Total_orders = len(df)
 print("Total orders:", len(df))
 
 
-#Charts designs 
-#Monthly sales trend
+# Charts designs
+# Monthly sales trend
 df["Order Date"] = pd.to_datetime(df["Order Date"])
 
 df["YearMonth"] = df["Order Date"].dt.to_period("M").astype(str)
@@ -74,16 +74,16 @@ plt.tight_layout()
 plt.savefig("monthly_revenue_trend.png", dpi=150)
 
 
-#Daily Sales trend
+# Daily Sales trend
 df["DayName"] = pd.to_datetime(df["Order Date"]).dt.day_name()
 
 daily_revenue = (
     df.groupby("DayName")["Price (INR)"]
     .sum()
-    .reindex(["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"])
+    .reindex(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])
 )
 
-plt.figure(figsize=(10,5))
+plt.figure(figsize=(10, 5))
 plt.bar(daily_revenue.index, daily_revenue.values)
 plt.title("Daily Revenue Trend (Mon-Sun)")
 plt.xlabel("Day")
@@ -93,7 +93,7 @@ plt.xticks(rotation=30)
 plt.savefig("daily_revenue_bar.png", dpi=150)
 
 
-#Total sales by food type
+# Total sales by food type
 non_veg_keywords = [
     "chicken", "egg", "fish", "mutton",
     "prawn", "biryani", "kabab", "kebab",
@@ -101,7 +101,8 @@ non_veg_keywords = [
 ]
 
 df["Food Category"] = np.where(
-    df["Dish Name"].str.lower().str.contains("|".join(non_veg_keywords), na=False),
+    df["Dish Name"].str.lower().str.contains(
+        "|".join(non_veg_keywords), na=False),
     "Non-Veg",
     "Veg"
 )
@@ -114,7 +115,8 @@ non_veg_keywords = [
 ]
 
 df["Food Category"] = np.where(
-    df["Dish Name"].str.lower().str.contains("|".join(non_veg_keywords), na=False),
+    df["Dish Name"].str.lower().str.contains(
+        "|".join(non_veg_keywords), na=False),
     "Non-Veg",
     "Veg"
 )
@@ -144,8 +146,8 @@ fig.update_layout(
 fig.write_html("food_donut.html")
 
 
-#===========================================
-#Revenue Byu state
+# ===========================================
+# Revenue Byu state
 fig = px.bar(
     df.groupby("State", as_index=False)["Price (INR)"].sum()
       .sort_values("Price (INR)", ascending=False),
@@ -159,7 +161,7 @@ fig.update_layout(height=600, yaxis=dict(autorange="reversed"))
 fig.write_html("revenue_by_state.html")
 
 
-###Quarterly Permormance summary
+# Quarterly Permormance summary
 df["Order_Date"] = pd.to_datetime(df["Order Date"])
 df["Quarter"] = df["Order_Date"].dt.to_period("Q").astype(str)
 
@@ -179,7 +181,7 @@ quarterly_summary["Avg_Rating"] = quarterly_summary["Avg_Rating"].round(2)
 print(quarterly_summary)
 
 
-###Top 5 Cities by sales 
+# Top 5 Cities by sales
 top_5_cities = (
     df.groupby("City")["Price (INR)"]
     .sum()
@@ -200,8 +202,7 @@ fig = px.bar(
 fig.show()
 
 
-
-###Weekly trend analysis 
+# Weekly trend analysis
 df["Order Date"] = pd.to_datetime(df["Order Date"])
 
 df["Week"] = df["Order Date"].dt.to_period("W").astype(str)
