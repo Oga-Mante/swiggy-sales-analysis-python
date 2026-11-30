@@ -12,7 +12,11 @@ from pathlib import Path
 
 # Load the data
 folder = Path(__file__).parent
-df = pd.read_excel(folder / "swiggy_data.xlsx")
+df = pd.read_excel(folder / "data" / "swiggy_data.xlsx")
+
+# Folder where all charts are saved
+images = folder / "images"
+images.mkdir(exist_ok=True)
 
 print("Libraries imported and data loaded:", df.shape)
 
@@ -59,7 +63,7 @@ plt.xlabel("Month")
 plt.ylabel("Revenue (INR)")
 plt.title("Monthly Revenue Trend")
 plt.tight_layout()
-plt.savefig("monthly_revenue_trend.png", dpi=150)
+plt.savefig(images / "monthly_revenue_trend.png", dpi=150)
 
 
 # Daily Sales trend
@@ -78,7 +82,7 @@ plt.xlabel("Day")
 plt.ylabel("Revenue (INR)")
 plt.xticks(rotation=30)
 
-plt.savefig("daily_revenue_bar.png", dpi=150)
+plt.savefig(images / "daily_revenue_bar.png", dpi=150)
 
 
 # Total sales by food type
@@ -118,7 +122,7 @@ fig.update_layout(
     margin=dict(t=60, b=40, l=40, r=40)
 )
 
-fig.write_html("food_donut.html")
+fig.write_html(images / "food_donut.html")
 
 
 # ===========================================
@@ -133,7 +137,7 @@ fig = px.bar(
 )
 
 fig.update_layout(height=600, yaxis=dict(autorange="reversed"))
-fig.write_html("revenue_by_state.html")
+fig.write_html(images / "revenue_by_state.html")
 
 
 # Quarterly Permormance summary
@@ -144,7 +148,7 @@ quarterly_summary = (
     .agg(
         Total_Sales=("Price (INR)", "sum"),
         Avg_Rating=("Rating", "mean"),
-                Total_Orders=("Order Date", "count")
+            Total_Orders=("Order Date", "count")
     )
     .sort_values("Quarter")
 )
@@ -173,7 +177,7 @@ fig = px.bar(
     color_discrete_sequence=["green"]
 )
 
-fig.write_html("top_5_cities.html")
+fig.write_html(images / "top_5_cities.html")
 
 
 # Weekly trend analysis
@@ -190,4 +194,4 @@ plt.xlabel("Week")
 plt.ylabel("Revenue (INR)")
 plt.title("Weekly Revenue Trend")
 plt.tight_layout()
-plt.savefig("weekly_revenue_trend.png", dpi=150)
+plt.savefig(images / "weekly_revenue_trend.png", dpi=150)
