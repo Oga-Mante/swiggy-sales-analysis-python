@@ -17,14 +17,6 @@ df = pd.read_excel(folder / "swiggy_data.xlsx")
 print("Libraries imported and data loaded:", df.shape)
 
 
-# Data information
-df.head()
-print('No of rows and columns:', df.shape)
-print(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
-print(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
-print('No of rows and columns:', df.shape)
-df.head()
-df.info
 
 # Data information
 print(df.head())
