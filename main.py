@@ -63,7 +63,7 @@ plt.savefig("monthly_revenue_trend.png", dpi=150)
 
 
 # Daily Sales trend
-df["DayName"] = pd.to_datetime(df["Order Date"]).dt.day_name()
+df["DayName"] = df["Order Date"].dt.day_name()
 
 daily_revenue = (
     df.groupby("DayName")["Price (INR)"]
@@ -137,15 +137,14 @@ fig.write_html("revenue_by_state.html")
 
 
 # Quarterly Permormance summary
-df["Order_Date"] = pd.to_datetime(df["Order Date"])
-df["Quarter"] = df["Order_Date"].dt.to_period("Q").astype(str)
+df["Quarter"] = df["Order Date"].dt.to_period("Q").astype(str)
 
 quarterly_summary = (
     df.groupby("Quarter", as_index=False)
     .agg(
         Total_Sales=("Price (INR)", "sum"),
         Avg_Rating=("Rating", "mean"),
-        Total_Orders=("Order_Date", "count")
+                Total_Orders=("Order Date", "count")
     )
     .sort_values("Quarter")
 )
