@@ -26,34 +26,30 @@ print('No of rows and columns:', df.shape)
 df.head()
 df.info
 
-df.dtypes
+# Data information
+print(df.head())
+print(f"Rows: {df.shape[0]}, Columns: {df.shape[1]}")
+df.info()
 print(df.dtypes)
-df.describe
-print(df.describe)
+print(df.describe())
 
 # KPIs
 # Total sales
-df['Price (INR)'].sum()
-print(df['Price (INR)'].sum())
 print(f"Total value: {df['Price (INR)'].sum():.2f}")  # 2 decimal places
 
 # Average rating
-df['Rating'].mean()
-print(df['Rating'].mean())
 print(f"Average rating: {df['Rating'].mean():.2f}")  # 2 decimal places
 
-# Avarega order value
-df['Price (INR)'].mean()
-print(df['Price (INR)'].mean())
+# Average order value
 print(f"Average order value: {df['Price (INR)'].mean():.2f}")
 
 # Ratings count
 Ratings_count = df['Rating Count'].sum()
-print("Total ratings:", df['Rating Count'].sum())
+print("Total ratings:", Ratings_count)
 
 # Total Orders
 Total_orders = len(df)
-print("Total orders:", len(df))
+print("Total orders:", Total_orders)
 
 
 # Charts designs
@@ -107,19 +103,6 @@ df["Food Category"] = np.where(
     "Veg"
 )
 
-
-non_veg_keywords = [
-    "chicken", "egg", "fish", "mutton",
-    "prawn", "biryani", "kabab", "kebab",
-    "non-veg", "non veg"
-]
-
-df["Food Category"] = np.where(
-    df["Dish Name"].str.lower().str.contains(
-        "|".join(non_veg_keywords), na=False),
-    "Non-Veg",
-    "Veg"
-)
 
 food_revenue = (
     df.groupby("Food Category")["Price (INR)"]
@@ -199,7 +182,7 @@ fig = px.bar(
     color_discrete_sequence=["green"]
 )
 
-fig.show()
+fig.write_html("top_5_cities.html")
 
 
 # Weekly trend analysis
