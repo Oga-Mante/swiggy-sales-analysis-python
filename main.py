@@ -12,10 +12,11 @@ from pathlib import Path
 
 # Load the data
 folder = Path(__file__).parent
-df = pd.read_excel(folder / "data" / "swiggy_data.xlsx")
+df = pd.read_excel(folder / "Data" / "swiggy_data.xlsx")
+
 
 # Folder where all charts are saved
-images = folder / "images"
+images = folder / "Images"
 images.mkdir(exist_ok=True)
 
 print("Libraries imported and data loaded:", df.shape)
